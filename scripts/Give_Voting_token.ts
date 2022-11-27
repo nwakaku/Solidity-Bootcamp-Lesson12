@@ -14,17 +14,13 @@ async function main() {
 
     const args = process.argv;
     const params = args.slice(2);
-    const contractAddress = params[0];
-    const minter = params[1];
-    const amount = params[2];
-
-    // if (params.length <= 0) throw new Error("Not enough parameters")
-    // console.log("Deploying Ballot contract");
-    // console.log("params: ");
+    const contractAddress = "0xd13E7A962B93cFa84ab7435818F7d79b8e03B05e"
+    const minter = "0x949b185ad4bb20c9A8Af5638D6E76dC0c18b9CdB"
+    const amount = ethers.utils.parseEther("5");
 
     let ballotContract: MyToken;
-    const ballotFactory = new MyToken__factory(signer);
-    ballotContract = ballotFactory.attach(contractAddress);
+    const tokenContract = new MyToken__factory(signer);
+    ballotContract = tokenContract.attach(contractAddress);
     console.log(`Attached to contract deployed at address ${ballotContract.address}`);
     const tx = await ballotContract.mint(minter, amount);
     await tx.wait()
